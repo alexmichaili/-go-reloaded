@@ -46,6 +46,26 @@ An FSM processes tokens in a single pass while maintaining a `state` representin
 
 ---
 
+# Performance on Large Files
+
+When processing **large input files**, the architectural choice has significant impact:
+
+- **Pipeline Logic**
+  - Each stage often makes a full pass over the data.
+  - For large files, this can multiply processing time (O(n × stages)).
+  - Memory usage may be higher because intermediate results are stored between stages.
+  - Advantage: debugging remains simple, and stages are easy to parallelize if needed.
+
+- **FSM Logic**
+  - The FSM walks the file once, handling transformations on the fly.
+  - More efficient for very large files (O(n)).
+  - Lower memory overhead since no intermediate buffers are required.
+  - Trade‑off: code is more complex and harder to extend.
+
+In short: **Pipeline is easier to reason about but slower on huge files**; **FSM is harder to implement but scales better**.
+
+---
+
 # Edge Cases Not Explicitly Covered
 
 Below are examples of situations not clearly defined in the original project rules. These are useful for testing and auditing:
