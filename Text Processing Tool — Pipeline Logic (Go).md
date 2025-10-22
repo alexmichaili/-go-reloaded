@@ -185,6 +185,29 @@ Expected: "It was 30 files, An Amazing Moment"
 
 ---
 
+## 🤖 AI Tools Integration
+
+This project was developed with the assistance of AI-powered coding tools such as **GPT Codex**, **GitHub Copilot**, and **Claude Code**.
+
+These tools were used **within the repository environment**, directly inside the IDE (VS Code / GoLand).  
+They provided contextual code suggestions, inline completions, and refactoring hints based on the project’s existing Go modules and test structure.
+
+### Development Workflow
+The development followed a **Test-Driven Development (TDD)** approach:
+1. Each feature began with **writing tests first** (unit and integration).
+2. AI tools suggested **scaffolds and helper functions** based on the test context.
+3. The developer **validated, refined, and documented** each AI-generated suggestion.
+4. Final implementations were reviewed for readability, performance, and alignment with Go best practices.
+
+### Outcome
+- Improved iteration speed and test coverage.
+- Better adherence to modular design through automated completion hints.
+- Increased awareness of AI’s role as a *coding assistant*, not a code generator.
+
+This demonstrates a modern, collaborative development model where **AI “lives” inside the repository**, supporting developers while maintaining full human oversight.
+
+---
+
 ## 🚀 Usage
 
 ```
