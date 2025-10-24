@@ -25,24 +25,53 @@ It was 30 files, An Amazing Moment, when she shouted 'HELLO' and punctuation tes
 ## Pipeline Architecture (Stage Order)
 
 ```
-cmd/
-  main.go               # Entry point: orchestrates the pipeline
-pkg/
-  tokenizer.go          # Splits text into tokens
-  stage_hex_bin.go      # Converts hex/bin → decimal
-  stage_articles.go     # Fixes 'a' → 'an' when appropriate
-  stage_case.go         # Applies (up), (low), (cap), and numeric variants
-  stage_punctuation.go  # Fixes spaces and punctuation placement
-  stage_quotes.go       # Normalizes single quotes
-  utils.go              # Helper functions (isVowel, toDecimal, etc.)
 
-internal/tests/
-  tokenizer_test.go
-  stage_hex_bin_test.go
-  stage_articles_test.go
-  stage_case_test.go
-  stage_punctuation_test.go
-  stage_quotes_test.go
+go-reloaded/
+├── AGENTS.md                      # Document AI tools usage
+├── CONTRIBUTING.md                # Explains coding & testing guidelines
+├── LICENSE
+├── README.md
+├── docs/
+│   ├── ARCHITECTURE.md            # Explain pipeline structure
+│   ├── PIPELINE_DESIGN.md
+│   ├── TEST_STRATEGY.md
+│   └── SECURITY.md
+├── tasks/
+│   ├── TASK-001-tokenizer.md
+│   ├── TASK-002-number-conversion.md
+│   ├── TASK-003-article-correction.md
+│   ├── TASK-004-case-transform.md
+│   ├── TASK-005-punctuation.md
+│   ├── TASK-006-quotes.md
+│   └── TASK-007-integration.md
+│
+├── cmd/
+│   └── main.go                    # CLI entry point
+│
+├── pkg/
+│   ├── pipeline/
+│   │   ├── pipeline.go
+│   │   ├── tokenizer.go
+│   │   ├── number_stage.go
+│   │   ├── article_stage.go
+│   │   ├── case_stage.go
+│   │   ├── punctuation_stage.go
+│   │   ├── quote_stage.go
+│   │   └── ...
+│   └── utils/
+│       └── helpers.go
+│
+├── tests/
+│   ├── tokenizer_test.go
+│   ├── number_stage_test.go
+│   ├── article_stage_test.go
+│   ├── case_stage_test.go
+│   ├── punctuation_stage_test.go
+│   ├── quote_stage_test.go
+│   └── pipeline_integration_test.go
+│
+└── go.mod
+
 ```
 
 ---
