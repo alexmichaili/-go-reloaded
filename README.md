@@ -27,29 +27,23 @@ Input File → Tokenizer → [Hex/Bin Conversion] → [Article Correction] → [
 ## Project Structure
 
 ```
-
 go-reloaded/
-├── AGENTS.md                      # Document AI tools usage
-├── CONTRIBUTING.md                # Explains coding & testing guidelines
-├── LICENSE
 ├── README.md
+├── go.mod
 ├── docs/
-│   ├── ARCHITECTURE.md            # Explain pipeline structure
-│   ├── PIPELINE_DESIGN.md
-│   ├── TEST_STRATEGY.md
-│   └── SECURITY.md
+│   ├── AGENTS.md                  # AI tools usage instructions
+│   └── ARCHITECTURE.md            # Pipeline vs FSM architecture
 ├── tasks/
-│   ├── TASK-001-tokenizer.md
-│   ├── TASK-002-number-conversion.md
-│   ├── TASK-003-article-correction.md
-│   ├── TASK-004-case-transform.md
-│   ├── TASK-005-punctuation.md
-│   ├── TASK-006-quotes.md
-│   └── TASK-007-integration.md
-│
+│   ├── TASK-001-project-setup.md
+│   ├── TASK-002-tokenizer-implementation.md
+│   ├── TASK-003-number-conversion.md
+│   ├── TASK-004-article-correction.md
+│   ├── TASK-005-case-transformation.md
+│   ├── TASK-006-punctuation-normalization.md
+│   ├── TASK-007-quote-normalization.md
+│   └── TASK-008-pipeline-integration.md
 ├── cmd/
 │   └── main.go                    # CLI entry point
-│
 ├── pkg/
 │   ├── pipeline/
 │   │   ├── pipeline.go
@@ -58,22 +52,18 @@ go-reloaded/
 │   │   ├── article_stage.go
 │   │   ├── case_stage.go
 │   │   ├── punctuation_stage.go
-│   │   ├── quote_stage.go
-│   │   └── ...
+│   │   └── quote_stage.go
 │   └── utils/
 │       └── helpers.go
-│
-├── tests/
-│   ├── tokenizer_test.go
-│   ├── number_stage_test.go
-│   ├── article_stage_test.go
-│   ├── case_stage_test.go
-│   ├── punctuation_stage_test.go
-│   ├── quote_stage_test.go
-│   └── pipeline_integration_test.go
-│
-└── go.mod
-
+└── tests/
+    ├── README.md
+    ├── tokenizer_test.go
+    ├── number_conversion_test.go
+    ├── article_correction_test.go
+    ├── case_transformation_test.go
+    ├── punctuation_test.go
+    ├── quote_normalization_test.go
+    └── pipeline_integration_test.go
 ```
 
 ## Usage
@@ -85,5 +75,9 @@ go run ./cmd/main.go input.txt output.txt
 ## Testing
 
 ```bash
+# Run all tests
 go test ./tests/...
+
+# Run with verbose output
+go test -v ./tests/...
 ```
