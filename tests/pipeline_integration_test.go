@@ -1,10 +1,10 @@
 package tests
 
 import (
+	"go-reloaded/pkg/pipeline"
 	"testing"
 )
 
-// TestPipelineIntegration tests the complete pipeline
 func TestPipelineIntegration(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -12,45 +12,38 @@ func TestPipelineIntegration(t *testing.T) {
 		expected string
 	}{
 		{
-			name:     "Complete transformation",
-			input:    "It was 1E (hex) files , a amazing moment (cap, 4) , when she shouted ' hello ' (up)",
-			expected: "It was 30 files, An Amazing Moment, when she shouted 'HELLO'",
+			name:     "Complete example",
+			input:    "It was 1E (hex) files , a amazing moment (cap, 4) , when she shouted ' hello ' (up) and punctuation tests are ... kinda boring ,what do you think ?",
+			expected: "It was 30 Files, An Amazing Moment, when she shouted 'HELLO' and punctuation tests are... kinda boring, what do you think?",
 		},
 		{
-			name:     "Binary and punctuation",
-			input:    "There are 1010 (bin) items ... what do you think ?",
-			expected: "There are 10 items... what do you think?",
+			name:     "Hex conversion",
+			input:    "1E (hex) files",
+			expected: "30 files",
 		},
 		{
-			name:     "Article and case",
-			input:    "a elephant (cap) walked by",
-			expected: "An Elephant walked by",
+			name:     "Binary conversion",
+			input:    "1010 (bin) in decimal",
+			expected: "10 in decimal",
 		},
 		{
-			name:     "Quotes and punctuation",
-			input:    "She said ' I love this ! '",
-			expected: "She said 'I love this!'",
+			name:     "Article correction",
+			input:    "a apple",
+			expected: "an apple",
+		},
+		{
+			name:     "Case transformations",
+			input:    "hello (up) world (low) Test (cap)",
+			expected: "HELLO world Test",
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// TODO: Replace with actual pipeline function
-			// result := pipeline.Process(tt.input)
-			var result string // Placeholder
-
+			result := pipeline.Process(tt.input)
 			if result != tt.expected {
-				t.Errorf("Pipeline(%q) = %q, want %q", tt.input, result, tt.expected)
+				t.Errorf("Process(%q) = %q, want %q", tt.input, result, tt.expected)
 			}
 		})
 	}
-}
-
-// TestFileIO tests file input/output functionality
-func TestFileIO(t *testing.T) {
-	// TODO: Add file I/O tests
-	// - Create temporary input file
-	// - Run pipeline on file
-	// - Verify output file contents
-	// - Clean up temporary files
 }

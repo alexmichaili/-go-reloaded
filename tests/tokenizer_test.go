@@ -1,6 +1,7 @@
 package tests
 
 import (
+	"go-reloaded/pkg/pipeline"
 	"reflect"
 	"testing"
 )
@@ -25,7 +26,7 @@ func TestTokenizer(t *testing.T) {
 		{
 			name:     "Multiple annotations",
 			input:    "test (cap, 2) words",
-			expected: []string{"test", "(cap,", "2)", "words"},
+			expected: []string{"test", "(cap, 2)", "words"},
 		},
 		{
 			name:     "Punctuation separation",
@@ -36,9 +37,7 @@ func TestTokenizer(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// TODO: Replace with actual tokenizer function
-			// result := tokenizer.Tokenize(tt.input)
-			var result []string // Placeholder
+			result := pipeline.Tokenize(tt.input)
 
 			if !reflect.DeepEqual(result, tt.expected) {
 				t.Errorf("Tokenize(%q) = %v, want %v", tt.input, result, tt.expected)

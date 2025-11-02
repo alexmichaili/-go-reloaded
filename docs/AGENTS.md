@@ -31,11 +31,12 @@ go test ./tests/tokenizer_test.go
 ## Key Transformations
 - `(hex)` → Convert previous word from hex to decimal
 - `(bin)` → Convert previous word from binary to decimal
+- Article correction (a → an)
 - `(up)`, `(low)`, `(cap)` → Case transformations
 - `(up, N)` → Transform N previous words
 - Punctuation spacing fixes
 - Quote normalization
-- Article correction (a → an)
+
 
 ## Pipeline Stage Order
 1. **Tokenizer** - Splits text into tokens

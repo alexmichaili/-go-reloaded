@@ -1,6 +1,7 @@
 package tests
 
 import (
+	"go-reloaded/pkg/pipeline"
 	"reflect"
 	"testing"
 )
@@ -41,9 +42,7 @@ func TestPunctuationNormalization(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// TODO: Replace with actual punctuation normalization function
-			// result := punctuationStage.Process(tt.input)
-			var result []string // Placeholder
+			result := pipeline.ProcessPunctuation(tt.input)
 
 			if !reflect.DeepEqual(result, tt.expected) {
 				t.Errorf("PunctuationNormalization(%v) = %v, want %v", tt.input, result, tt.expected)

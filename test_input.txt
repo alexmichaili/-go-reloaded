@@ -1,0 +1,23 @@
+Simply add 4 and 5 and you get 9.
+
+This is so exciting (up).
+
+I have 10E (hex) files in my folder.
+
+It has been 10 (bin) years.
+
+If I make you angry (low) you might leave.
+
+I thought I was foolish (cap) but I was not.
+
+She said: ' That is so exciting (up) ! '
+
+this is a example (cap, 2) of how to change (low, 3) a text.
+
+Mike is a friend of mine (cap, 4) . As well as Mary (cap, 2) , Eliza (cap, 2) and Nico (cap, 4) .
+
+I was thinking ... You were right .
+
+I am exactly how they describe me: ' awesome (up) ' !
+
+As Elton John said: ' I am the most well-known homosexual in the world (cap, 9) ' .
