@@ -27,6 +27,8 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 				converted, err = ConvertHexToDecimal(number)
 			} else if modifier == "(bin)" {
 				converted, err = ConvertBinaryToDecimal(number)
+			} else if modifier == "(oct)" {
+				converted, err = ConvertOctalToDecimal(number)
 			}
 
 			if err == nil && converted != "" {
@@ -78,6 +80,21 @@ func ConvertBinaryToDecimal(bin string) (string, error) {
 	decimal, err := strconv.ParseInt(bin, 2, 64)
 	if err != nil {
 		return "", fmt.Errorf("invalid binary number: %s", bin)
+	}
+
+	return strconv.FormatInt(decimal, 10), nil
+}
+
+// ConvertOctalToDecimal converts octal string to decimal string
+func ConvertOctalToDecimal(oct string) (string, error) {
+	if oct == "" {
+		return "", fmt.Errorf("empty octal string")
+	}
+
+	// Parse octal to int64
+	decimal, err := strconv.ParseInt(oct, 8, 64)
+	if err != nil {
+		return "", fmt.Errorf("invalid octal number: %s", oct)
 	}
 
 	return strconv.FormatInt(decimal, 10), nil

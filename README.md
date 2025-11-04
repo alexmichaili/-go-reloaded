@@ -1,5 +1,28 @@
 # Go-Reloaded: Text Processing Tool
 
+## Quick Start
+
+### How to Run
+```bash
+# Clone and navigate to project
+cd go-reloaded
+
+# Run the program
+go run main.go input.txt output.txt
+
+# Example with test files
+go run main.go testdata/sample1.txt result.txt
+```
+
+### Requirements
+- Go 1.19 or later
+- Input text file with transformation markers
+
+### Usage
+See [USAGE.md](USAGE.md) for detailed instructions and examples.
+
+---
+
 ## Architecture Analysis: Pipeline vs FSM
 
 ### Pipeline Architecture

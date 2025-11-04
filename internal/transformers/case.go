@@ -82,7 +82,7 @@ func ApplyLowercase(word string) string {
 	return strings.ToLower(word)
 }
 
-// ApplyCapitalize capitalizes first letter of word
+// ApplyCapitalize capitalizes first letter and lowercases the rest
 func ApplyCapitalize(word string) string {
 	if len(word) == 0 {
 		return word
@@ -90,6 +90,10 @@ func ApplyCapitalize(word string) string {
 	
 	runes := []rune(word)
 	runes[0] = unicode.ToUpper(runes[0])
+	// Lowercase the rest of the letters
+	for i := 1; i < len(runes); i++ {
+		runes[i] = unicode.ToLower(runes[i])
+	}
 	return string(runes)
 }
 

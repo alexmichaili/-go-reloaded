@@ -32,23 +32,34 @@ func ProcessArticleCorrection(tokens []pipeline.Token) []pipeline.Token {
 	return result
 }
 
-// StartsWithVowelOrH checks if a word starts with a vowel or "h"
+// StartsWithVowelOrH checks if a word starts with a vowel sound or silent "h"
 func StartsWithVowelOrH(word string) bool {
 	if len(word) == 0 {
 		return false
 	}
 
-	firstChar := unicode.ToLower(rune(word[0]))
-	vowels := "aeiou"
+	lowerWord := strings.ToLower(word)
+	firstChar := rune(lowerWord[0])
 	
-	// Check for vowels
-	for _, vowel := range vowels {
-		if firstChar == vowel {
-			return true
+	// Words starting with "u" that sound like consonants ("you" sound)
+	uConsonantWords := []string{"unicorn", "university", "uniform", "unique", "unit", "united", "universe", "usual", "user", "utility"}
+	for _, cWord := range uConsonantWords {
+		if strings.HasPrefix(lowerWord, cWord) {
+			return false
 		}
 	}
 	
-	// Check for "h"
+	// Check for clear vowel sounds (a, e, i, o)
+	if firstChar == 'a' || firstChar == 'e' || firstChar == 'i' || firstChar == 'o' {
+		return true
+	}
+	
+	// "u" words that sound like vowels (umbrella, under, etc.)
+	if firstChar == 'u' {
+		return true
+	}
+	
+	// Check for silent "h"
 	return firstChar == 'h'
 }
 

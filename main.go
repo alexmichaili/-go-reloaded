@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"go-reloaded/internal/processor"
 	"go-reloaded/internal/utils"
 )
 
@@ -24,8 +25,15 @@ func main() {
 		os.Exit(1)
 	}
 
-	// For now, just write the content as-is (no processing yet)
-	if err := utils.WriteFile(outputFile, content); err != nil {
+	// Process the text through the complete pipeline
+	processedContent, err := processor.ProcessText(content)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error processing text: %v\n", err)
+		os.Exit(1)
+	}
+
+	// Write processed content to output file
+	if err := utils.WriteFile(outputFile, processedContent); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)
 	}
