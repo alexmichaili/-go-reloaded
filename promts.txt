@@ -1,0 +1,55 @@
+promt 1
+
+You are a senior software architect with expertise in Go and Test Driven Development(TDD).
+
+Your task is to analyze the provided analysis/documentation and generate a list of small, incremental Agile tasks for an entry-level developer using AI agents.
+
+Each task must:
+- Describe the functionality.
+- Start with test writing (TDD).
+- Include the implementation goal.
+- End with validation.
+
+Ensure the tasks are ordered and collectively lead to full project completion with all tests passing.
+
+REFERENCE DOCUMENTS:
+reference.txt
+
+
+
+promt 2
+
+we must firts make the readme.md for pipeline vs FSM logic and the plus and minus for each 
+and in there i will tell them that i will start with pipeline logic to make my program
+and after the readme.md we must make docs for each category on the reference.txt (we have an exaple there)
+
+
+promt 3
+
+Αγαπητοί νέοι cohorters
+
+Ένα μικρό summary του current target σας.
+
+Κάθε άτομο (ξεχωριστά) έχει (1) εβδομάδα να παραδώσει τα εξής :
+
+    Analysis document
+        Περιγραφή του προβλήματος (με δικά σας λόγια)
+        Καταγραφή των "κανόνων" (με μικρά παραδείγματα)
+        Μια σύγκριση μεταξύ των αρχιτεκτονικών Pipeline / FSM και την προσωπική επιλογή αρχιτεκτονικής (ποιό μοντέλο θα δουλέψετε και γιατί)
+
+    "Golden Test Set" (Success Test Cases)
+        Σε "natural language" μορφή, τα βασικά (functional) test cases απο τα audit examples του project.
+        Τουλάχιστον (5) προτότυπα παραδείγματα (που καλύπτουν tricky περιπτώσεις).
+        Μια "μεγάλη" παράγραφό με πολλούς κανόνες.
+
+Θυμίζω πως δεν θα γράψουμε καθόλου κώδικα. Ζητάω να αναλύσετε το πρόβλημα και όχι να το λύσετε πρακτικά.
+
+
+promt 4
+
+before you rigth the LICENSE tell me what licenses is there for me to choose
+
+
+promt 5 
+
+the work we must do is in the exercise.txt 

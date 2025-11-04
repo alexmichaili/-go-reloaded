@@ -1,83 +1,70 @@
-# go-reloaded
+# Go-Reloaded: Text Processing Tool
 
-## Overview
+## Architecture Analysis: Pipeline vs FSM
 
-This project implements a **text transformation tool in Go**, using a **Pipeline Architecture**. Each pipeline stage performs a single transformation and passes the result to the next stage. The process converts annotated text (e.g., `(hex)`, `(cap, 3)`) into correctly formatted English output.
+### Pipeline Architecture
 
-All development follows **Test Driven Development (TDD)** — every stage begins with writing tests before implementation.
+**Concept**: Sequential processing where data flows through a series of transformation stages.
 
-## Example
+**Advantages**:
+- Simple to understand and implement
+- Easy to test individual stages
+- Clear data flow direction
+- Modular design allows easy addition of new transformations
+- Good performance for linear processing
 
-**Input:**
-```
-It was 1E (hex) files , a amazing moment (cap, 4) , when she shouted ' hello ' (up) and punctuation tests are ... kinda boring ,what do you think ?
-```
+**Disadvantages**:
+- Less flexible for complex state-dependent logic
+- May require multiple passes for interdependent rules
+- Can be inefficient for rules that need context from multiple positions
 
-**Output:**
-```
-It was 30 files, An Amazing Moment, when she shouted 'HELLO' and punctuation tests are... kinda boring, what do you think?
-```
+### Finite State Machine (FSM) Architecture
 
-## Pipeline Architecture
+**Concept**: State-based processing where the system transitions between states based on input tokens.
 
-```
-Input File → Tokenizer → [Hex/Bin Conversion] → [Article Correction] → [Case Transform] → [Punctuation Normalizer] → [Quotes Normalizer] → Output File
-```
+**Advantages**:
+- Excellent for context-aware processing
+- Handles complex parsing scenarios naturally
+- Single-pass processing possible
+- Good for handling nested or overlapping rules
+
+**Disadvantages**:
+- More complex to design and debug
+- State explosion can occur with many rules
+- Harder to modify and extend
+- More difficult to test individual components
+
+## Chosen Architecture: Pipeline
+
+For this project, I will implement a **Pipeline Architecture** because:
+
+1. **Simplicity**: The text transformations are mostly independent and can be processed sequentially
+2. **Testability**: Each transformation can be tested in isolation
+3. **Maintainability**: Easy to add new transformation rules
+4. **Clarity**: The flow matches the problem description naturally
+
+The pipeline will consist of these stages:
+1. Text tokenization
+2. Number base conversions (hex, bin)
+3. Case transformations (up, low, cap)
+4. Punctuation formatting
+5. Quote handling
+6. Article correction (a/an)
+7. Output generation
 
 ## Project Structure
 
 ```
 go-reloaded/
 ├── README.md
-├── go.mod
 ├── docs/
-│   ├── AGENTS.md                  # AI tools usage instructions
-│   └── ARCHITECTURE.md            # Pipeline vs FSM architecture
-├── tasks/
-│   ├── TASK-001-project-setup.md
-│   ├── TASK-002-tokenizer-implementation.md
-│   ├── TASK-003-number-conversion.md
-│   ├── TASK-004-article-correction.md
-│   ├── TASK-005-case-transformation.md
-│   ├── TASK-006-punctuation-normalization.md
-│   ├── TASK-007-quote-normalization.md
-│   └── TASK-008-pipeline-integration.md
-├── cmd/
-│   └── main.go                    # CLI entry point
-├── pkg/
+│   ├── analysis.md
+│   ├── rules.md
+│   └── test-cases.md
+├── main.go
+├── internal/
 │   ├── pipeline/
-│   │   ├── pipeline.go
-│   │   ├── tokenizer.go
-│   │   ├── number_stage.go
-│   │   ├── article_stage.go
-│   │   ├── case_stage.go
-│   │   ├── punctuation_stage.go
-│   │   └── quote_stage.go
+│   ├── transformers/
 │   └── utils/
-│       └── helpers.go
 └── tests/
-    ├── README.md
-    ├── tokenizer_test.go
-    ├── number_conversion_test.go
-    ├── article_correction_test.go
-    ├── case_transformation_test.go
-    ├── punctuation_test.go
-    ├── quote_normalization_test.go
-    └── pipeline_integration_test.go
-```
-
-## Usage
-
-```bash
-go run ./cmd/main.go input.txt output.txt
-```
-
-## Testing
-
-```bash
-# Run all tests
-go test ./tests/...
-
-# Run with verbose output
-go test -v ./tests/...
 ```
