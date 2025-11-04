@@ -1,6 +1,7 @@
 package transformers
 
 import (
+	"strings"
 	"go-reloaded/internal/pipeline"
 )
 
@@ -17,9 +18,21 @@ func ProcessPunctuationFormatting(tokens []pipeline.Token) []pipeline.Token {
 		
 		// Handle spacing punctuation tokens (not apostrophes)
 		if IsSpacingPunctuation(token) {
-			// Remove any space before punctuation
+			// Remove space before punctuation, but preserve newlines
 			if len(result) > 0 && result[len(result)-1].Type == pipeline.SPACE {
-				result = result[:len(result)-1]
+				spaceToken := result[len(result)-1]
+				if pipeline.ContainsNewline(spaceToken) {
+					// Preserve newlines, remove trailing spaces before punctuation
+					newValue := strings.TrimRight(spaceToken.Value, " \t")
+					if newValue != "" {
+						result[len(result)-1].Value = newValue
+					} else {
+						result = result[:len(result)-1]
+					}
+				} else {
+					// Only remove if it's just spaces, no newlines
+					result = result[:len(result)-1]
+				}
 			}
 			
 			// Add the punctuation
@@ -38,14 +51,18 @@ func ProcessPunctuationFormatting(tokens []pipeline.Token) []pipeline.Token {
 			
 			// Add space after punctuation group (if not at end)
 			if groupEnd < len(tokens)-1 {
-				// Check if next non-space token exists
+				// Check what comes after the punctuation group
 				nextTokenIndex := groupEnd + 1
-				for nextTokenIndex < len(tokens) && tokens[nextTokenIndex].Type == pipeline.SPACE {
-					nextTokenIndex++
-				}
-				
 				if nextTokenIndex < len(tokens) {
-					result = append(result, pipeline.Token{Type: pipeline.SPACE, Value: " "})
+					nextToken := tokens[nextTokenIndex]
+					if nextToken.Type == pipeline.SPACE {
+						// Preserve the original spacing/newlines
+						result = append(result, nextToken)
+						i = nextTokenIndex // Skip the original space token
+					} else {
+						// Add single space if no space follows
+						result = append(result, pipeline.Token{Type: pipeline.SPACE, Value: " "})
+					}
 				}
 			}
 			

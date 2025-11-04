@@ -50,8 +50,13 @@ func applyTransformation(tokens []pipeline.Token, operation string, count int) i
 	for i := len(tokens) - 1; i >= 0 && wordsTransformed < count; i-- {
 		if tokens[i].Type == pipeline.WORD {
 			// Check if we hit punctuation boundary (stop transformation)
+			// Only stop at sentence-ending punctuation (. ! ?) and commas
 			if wordsTransformed > 0 && i > 0 && tokens[i-1].Type == pipeline.PUNCTUATION {
-				break
+				punctChar := tokens[i-1].Value
+				if punctChar == "." || punctChar == "!" || punctChar == "?" || punctChar == "," {
+					break
+				}
+				// Don't stop at hyphens, apostrophes, etc.
 			}
 			
 			switch operation {
@@ -64,8 +69,8 @@ func applyTransformation(tokens []pipeline.Token, operation string, count int) i
 			}
 			wordsTransformed++
 		} else if tokens[i].Type == pipeline.PUNCTUATION {
-			// Stop at punctuation boundaries
-			break
+			// Skip punctuation, don't stop transformation
+			continue
 		}
 	}
 	

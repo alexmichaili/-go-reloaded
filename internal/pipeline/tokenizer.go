@@ -94,3 +94,11 @@ func RejoinTokens(tokens []Token) string {
 	}
 	return result.String()
 }
+
+// ContainsNewline checks if a space token contains newlines
+func ContainsNewline(token Token) bool {
+	if token.Type != SPACE {
+		return false
+	}
+	return strings.Contains(token.Value, "\n")
+}
