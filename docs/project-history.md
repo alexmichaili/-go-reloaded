@@ -84,6 +84,8 @@ go-reloaded/
 3. ✅ **TASK-003** - Text Tokenization & Pipeline Foundation (Token struct, Tokenize, RejoinTokens)
 4. ✅ **TASK-004** - Article Correction (a/an) (ProcessArticleCorrection, helper functions)
 5. ✅ **TASK-005** - Number Base Conversions (ProcessNumberConversions, hex/bin to decimal)
+6. ✅ **TASK-006** - Case Transformations (ProcessCaseTransformations, up/low/cap with counts)
+7. ✅ **TASK-007** - Punctuation Formatting (ProcessPunctuationFormatting, spacing & grouping)
 
 #### Next Steps for Future Sessions:
 1. **TASK-005** - Number Base Conversions (hex, bin)
@@ -104,13 +106,15 @@ go-reloaded/
 ## Future Sessions
 
 ### Session 2 - Implementation Start (Current)
-**Tasks Completed**: TASK-001 ✅, TASK-002 ✅, TASK-003 ✅, TASK-004 ✅, TASK-005 ✅
+**Tasks Completed**: TASK-001 ✅, TASK-002 ✅, TASK-003 ✅, TASK-004 ✅, TASK-005 ✅, TASK-006 ✅, TASK-007 ✅
 - ✅ Project setup and Go module initialization
 - ✅ File I/O operations with error handling
 - ✅ Text tokenization system with full token support
 - ✅ Article correction (a/an) with case preservation
 - ✅ Number base conversions (hex, bin) with error handling
-- 🔄 Case transformations (up, low, cap) - next
+- ✅ Case transformations (up, low, cap) with punctuation boundaries
+- ✅ Punctuation formatting & spacing with grouping support
+- 🔄 Quote handling & formatting - next
 
 ### Session 3 - Core Transformations (Planned)
 **Tasks to Complete**: TASK-004 through TASK-006
