@@ -1,4 +1,4 @@
-# TASK-006: Punctuation Formatting & Spacing
+# TASK-007: Punctuation Formatting & Spacing
 
 ## Functionality
 Implement punctuation formatting rules for proper spacing and grouping of punctuation marks.

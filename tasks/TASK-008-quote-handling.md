@@ -1,4 +1,4 @@
-# TASK-007: Quote Handling & Formatting
+# TASK-008: Quote Handling & Formatting
 
 ## Functionality
 Implement single quote formatting to properly wrap words without internal spaces.

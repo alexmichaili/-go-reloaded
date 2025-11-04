@@ -1,4 +1,4 @@
-# TASK-005: Case Transformations (up, low, cap)
+# TASK-006: Case Transformations (up, low, cap)
 
 ## Functionality
 Implement case transformation system for uppercase, lowercase, and capitalization with single and multi-word support.

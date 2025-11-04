@@ -9,11 +9,11 @@ This document outlines the incremental development tasks for the go-reloaded tex
 - **TASK-001-project-setup.md** — Project Setup & Go Module Initialization
 - **TASK-002-file-io-operations.md** — File I/O Operations & Error Handling  
 - **TASK-003-text-tokenization.md** — Text Tokenization & Pipeline Foundation
-- **TASK-004-number-conversions.md** — Number Base Conversions (Hex & Binary)
-- **TASK-005-case-transformations.md** — Case Transformations (up, low, cap)
-- **TASK-006-punctuation-formatting.md** — Punctuation Formatting & Spacing
-- **TASK-007-quote-handling.md** — Quote Handling & Formatting
-- **TASK-008-article-correction.md** — Article Correction (a/an)
+- **TASK-004-article-correction.md** — Article Correction (a/an)
+- **TASK-005-number-conversions.md** — Number Base Conversions (Hex & Binary)
+- **TASK-006-case-transformations.md** — Case Transformations (up, low, cap)
+- **TASK-007-punctuation-formatting.md** — Punctuation Formatting & Spacing
+- **TASK-008-quote-handling.md** — Quote Handling & Formatting
 - **TASK-009-pipeline-integration.md** — Pipeline Integration & Orchestration
 - **TASK-010-end-to-end-testing.md** — End-to-End Testing & Validation
 
@@ -35,9 +35,9 @@ TASK-002 (File I/O)
     ↓
 TASK-003 (Tokenization)
     ↓
-TASK-004 (Numbers) → TASK-005 (Case) → TASK-006 (Punctuation)
+TASK-004 (Articles) → TASK-005 (Numbers) → TASK-006 (Case)
     ↓                    ↓                    ↓
-TASK-007 (Quotes) → TASK-008 (Articles)
+TASK-007 (Punctuation) → TASK-008 (Quotes)
     ↓                    ↓
 TASK-009 (Pipeline Integration)
     ↓
