@@ -33,10 +33,11 @@ func TestPerformance(t *testing.T)
 1. **Tokenization** - Split text into processable tokens
 2. **Number Conversions** - Process (hex) and (bin) markers
 3. **Case Transformations** - Process (up), (low), (cap) markers
-4. **Punctuation Formatting** - Fix punctuation spacing
-5. **Quote Handling** - Format single quotes
-6. **Article Correction** - Fix a/an articles
-7. **Output Generation** - Rejoin tokens to final text
+4. **Article Correction** - Fix a/an articles (after case changes)
+5. **Punctuation Formatting** - Fix punctuation spacing
+6. **Quote Handling** - Format single quotes
+7. **Space Normalization** - Normalize multiple spaces to single spaces
+8. **Output Generation** - Rejoin tokens to final text
 
 ## Acceptance Criteria
 - [ ] All pipeline stages execute in correct order

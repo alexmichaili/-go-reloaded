@@ -15,16 +15,18 @@ type Pipeline struct {
 func NewPipeline() *Pipeline {
 	return &Pipeline{
 		stages: []func([]pipeline.Token) []pipeline.Token{
-			// Stage 1: Article correction (early to avoid interference)
-			transformers.ProcessArticleCorrection,
-			// Stage 2: Number conversions (hex, bin)
+			// Stage 1: Number conversions (hex, bin)
 			transformers.ProcessNumberConversions,
-			// Stage 3: Case transformations (up, low, cap)
+			// Stage 2: Case transformations (up, low, cap)
 			transformers.ProcessCaseTransformations,
+			// Stage 3: Article correction (after case changes)
+			transformers.ProcessArticleCorrection,
 			// Stage 4: Punctuation formatting
 			transformers.ProcessPunctuationFormatting,
 			// Stage 5: Quote handling
 			transformers.ProcessQuoteFormatting,
+			// Stage 6: Final space normalization
+			transformers.ProcessSpaceNormalization,
 		},
 	}
 }

@@ -83,9 +83,21 @@
 **Rules Tested**: Orphaned modifiers are removed, valid conversions work
 **Note**: `(hex)` and `(bin)` at start are removed, `A(hex)` converts to `10`
 
+### Test Case 16: Article Correction with Case Matching
+**Input**: `"I am a optimist but a optimist(up, 2) who believes"`
+**Expected Output**: `"I am an optimist but AN OPTIMIST who believes"`
+**Rules Tested**: Article correction matches the case style of the following word
+**Note**: `a optimist` → `an optimist` (lowercase), `a optimist(up, 2)` → `AN OPTIMIST` (uppercase article matches uppercase words)
+
+### Test Case 17: Multiple Space Normalization
+**Input**: `"wisdom     ,     it was good    !    ' quote '           and"`
+**Expected Output**: `"wisdom, it was good! 'quote' and"`
+**Rules Tested**: Multiple spaces around punctuation and after quotes are normalized to single spaces
+**Note**: Preserves text structure while cleaning up excessive spacing
+
 ## Comprehensive Test Case (Large Paragraph)
 
-### Test Case 16: Complete Integration Test
+### Test Case 18: Complete Integration Test
 **Input**: 
 ```
 it (cap) was the best of times, it was the worst of times (up) , it was the age of wisdom, it was the age of foolishness (cap, 6) , it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of darkness, it was the spring of hope, IT WAS THE (low, 3) winter of despair. There were A (hex) kings with large jaws and a queen with a plain face, on the throne of England ; there were a king with a large jaw and a queen with a fair face, on the throne of France. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever. It was the year of Our Lord one thousand seven hundred and seventy-five (cap, 10) . Spiritual revelations were conceded to England at that favoured period, as at this. Mrs. Southcott had recently attained her five-and-twentieth year, and Joanna Southcott had likewise attained hers ; and the Cock-lane ghost had been laid only a round dozen of years, after rapping out its messages, as the spirits of this very year last past (cap, 5) have rapped out theirs unto a admiring world. The message was simple : ' We are here ! We are watching ! ' and the people believed ...

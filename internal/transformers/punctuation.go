@@ -56,8 +56,21 @@ func ProcessPunctuationFormatting(tokens []pipeline.Token) []pipeline.Token {
 				if nextTokenIndex < len(tokens) {
 					nextToken := tokens[nextTokenIndex]
 					if nextToken.Type == pipeline.SPACE {
-						// Preserve the original spacing/newlines
-						result = append(result, nextToken)
+						// Normalize spaces after punctuation while preserving newlines
+						if pipeline.ContainsNewline(nextToken) {
+							// Preserve newlines, but normalize spaces
+							normalizedValue := strings.ReplaceAll(nextToken.Value, "\n", "\n")
+							// Remove extra spaces but keep newlines
+							lines := strings.Split(normalizedValue, "\n")
+							for i, line := range lines {
+								lines[i] = strings.TrimSpace(line)
+							}
+							normalizedValue = strings.Join(lines, "\n")
+							result = append(result, pipeline.Token{Type: pipeline.SPACE, Value: normalizedValue})
+						} else {
+							// Just spaces - normalize to single space
+							result = append(result, pipeline.Token{Type: pipeline.SPACE, Value: " "})
+						}
 						i = nextTokenIndex // Skip the original space token
 					} else {
 						// Add single space if no space follows

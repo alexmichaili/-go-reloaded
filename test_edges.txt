@@ -1,4 +1,0 @@
-(cap)hello
-(low, 5)world
-(up) start
-(hex) number

@@ -1,4 +1,0 @@
-(hex)hello
-(bin)world
-A(hex) is good
-10 (bin) works

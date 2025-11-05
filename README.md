@@ -68,12 +68,13 @@ For this project, I will implement a **Pipeline Architecture** because:
 
 The pipeline will consist of these stages:
 1. Text tokenization
-2. Article correction (a/an)
-3. Number base conversions (hex, bin)
-4. Case transformations (up, low, cap)
+2. Number base conversions (hex, bin)
+3. Case transformations (up, low, cap)
+4. Article correction (a/an)
 5. Punctuation formatting
 6. Quote handling
-7. Output generation
+7. Space normalization
+8. Output generation
 
 ## Project Structure
 

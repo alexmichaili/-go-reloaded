@@ -47,7 +47,8 @@ The pipeline stages will be:
 1. Tokenization
 2. Number conversions (hex, bin)  
 3. Case transformations (up, low, cap)
-4. Punctuation formatting
-5. Quote handling
-6. Article correction (a/an)
-7. Output generation
+4. Article correction (a/an) - moved after case changes
+5. Punctuation formatting
+6. Quote handling
+7. Space normalization - added for final cleanup
+8. Output generation
