@@ -25,6 +25,11 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Check if input file is empty and warn user
+	if len(content) == 0 {
+		fmt.Printf("Warning: Input file '%s' is empty. Creating empty output file.\n", inputFile)
+	}
+
 	// Process the text through the complete pipeline
 	processedContent, err := processor.ProcessText(content)
 	if err != nil {

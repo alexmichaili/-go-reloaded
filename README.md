@@ -81,14 +81,56 @@ The pipeline will consist of these stages:
 ```
 go-reloaded/
 ├── README.md
+├── LICENSE
+├── go.mod
+├── main.go
 ├── docs/
 │   ├── analysis.md
 │   ├── rules.md
-│   └── test-cases.md
-├── main.go
+│   ├── test-cases.md
+│   ├── project-status.md
+│   └── project-history.md
 ├── internal/
 │   ├── pipeline/
+│   │   ├── tokenizer.go
+│   │   └── tokenizer_test.go
+│   ├── processor/
+│   │   ├── processor.go
+│   │   ├── endtoend_test.go
+│   │   └── integration_test.go
 │   ├── transformers/
+│   │   ├── article.go
+│   │   ├── article_test.go
+│   │   ├── case.go
+│   │   ├── case_test.go
+│   │   ├── numbers.go
+│   │   ├── numbers_test.go
+│   │   ├── punctuation.go
+│   │   ├── punctuation_test.go
+│   │   ├── quotes.go
+│   │   ├── quotes_test.go
+│   │   ├── spaces.go
+│   │   └── spaces_test.go
 │   └── utils/
+│       ├── fileio.go
+│       └── fileio_test.go
+├── tasks/
+│   ├── README.md
+│   ├── TASK-001-project-setup.md
+│   ├── TASK-002-file-io-operations.md
+│   ├── TASK-003-text-tokenization.md
+│   ├── TASK-004-number-conversions.md
+│   ├── TASK-005-case-transformations.md
+│   ├── TASK-006-punctuation-formatting.md
+│   ├── TASK-007-quote-handling.md
+│   ├── TASK-008-article-correction.md
+│   ├── TASK-009-pipeline-integration.md
+│   └── TASK-010-end-to-end-testing.md
+├── testdata/
+│   ├── sample1.txt
+│   ├── sample2.txt
+│   └── comprehensive_test.txt
 └── tests/
+    ├── input.txt
+    └── output.txt
 ```

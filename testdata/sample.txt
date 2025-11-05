@@ -1,3 +1,0 @@
-Hello, this is a test file.
-It has multiple lines.
-We will use this to test our file I/O operations.

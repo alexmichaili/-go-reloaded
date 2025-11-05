@@ -19,18 +19,15 @@ func ProcessArticleCorrection(tokens []pipeline.Token) []pipeline.Token {
 			
 			nextWord := result[i+2].Value
 			if StartsWithVowelOrH(nextWord) {
-				// Match case style of the following word
-				if len(nextWord) > 0 && unicode.IsUpper(rune(nextWord[0])) {
-					// If next word is uppercase, check if it's all caps
-					if strings.ToUpper(nextWord) == nextWord {
-						// Next word is all caps, make article all caps
-						result[i].Value = "AN"
-					} else {
-						// Next word is just capitalized, capitalize article
-						result[i].Value = "An"
-					}
+				// Check if following word is all caps to match case style
+				if len(nextWord) > 0 && strings.ToUpper(nextWord) == nextWord {
+					// Following word is all caps, make article all caps
+					result[i].Value = "AN"
+				} else if unicode.IsUpper(rune(result[i].Value[0])) {
+					// Original article was uppercase, make "An"
+					result[i].Value = "An"
 				} else {
-					// Next word is lowercase, make article lowercase
+					// Original article was lowercase, make "an"
 					result[i].Value = "an"
 				}
 			}

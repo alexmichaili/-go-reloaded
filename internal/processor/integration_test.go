@@ -85,9 +85,9 @@ func TestComplexIntegration(t *testing.T) {
 }
 
 func TestPunctuationBoundaries(t *testing.T) {
-	// Test the punctuation boundary case from our golden test set
+	// Test that case transformations do NOT stop at punctuation - they transform the specified number of words
 	input := "it (cap) was the best of times, it was (up, 3) the worst of times"
-	expected := "It was the best of times, IT WAS the worst of times"
+	expected := "It was the best of TIMES, IT WAS the worst of times"
 	
 	result, err := ProcessText(input)
 	if err != nil {

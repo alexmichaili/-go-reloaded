@@ -1,0 +1,3 @@
+XYZ (hex) is invalid
+GHI (hex) won't work
+ZZZ (hex) bad format

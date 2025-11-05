@@ -1,0 +1,3 @@
+XYZ  is invalid
+GHI  won't work
+ZZZ  bad format
