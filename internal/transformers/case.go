@@ -52,6 +52,11 @@ func applyTransformation(tokens []pipeline.Token, operation string, count int) i
 	// Go backwards through tokens looking for words to transform
 	for i := len(tokens) - 1; i >= 0 && wordsTransformed < count; i-- {
 		if tokens[i].Type == pipeline.WORD {
+			// Skip pure numbers - they don't count as words for case transformation
+			if isNumber(tokens[i].Value) {
+				continue
+			}
+			
 			// Check if we hit punctuation boundary (stop transformation)
 			// Only stop at sentence-ending punctuation (. ! ?) and commas
 			if wordsTransformed > 0 && i > 0 && tokens[i-1].Type == pipeline.PUNCTUATION {
@@ -130,4 +135,17 @@ func ParseTransformationCount(modifier string) (string, int, error) {
 	}
 	
 	return operation, count, nil
+}
+
+// isNumber checks if a string is a pure number (digits only)
+func isNumber(s string) bool {
+	if len(s) == 0 {
+		return false
+	}
+	for _, r := range s {
+		if !unicode.IsDigit(r) {
+			return false
+		}
+	}
+	return true
 }
