@@ -65,9 +65,27 @@
 **Expected Output**: `"He shouted 'Help me!' and then ran..."`
 **Rules Tested**: Quote handling with internal punctuation, ellipsis formatting
 
+### Test Case 13: Modifiers at Start of Text (Orphaned Modifiers)
+**Input**: `"(up)it was the best of times"`
+**Expected Output**: `"it was the best of times"`
+**Rules Tested**: Modifiers at start with no preceding words are removed entirely
+**Note**: The `(up)` has no words to transform, so it should be deleted completely
+
+### Test Case 14: Number Conversions Without Spaces
+**Input**: `"The value A(hex) and 1010(bin) are equal"`
+**Expected Output**: `"The value 10 and 10 are equal"`
+**Rules Tested**: Number conversion modifiers work when directly attached to numbers
+**Note**: Both `A(hex)` and `1010(bin)` should convert to `10`
+
+### Test Case 15: Mixed Orphaned Modifiers
+**Input**: `"(hex)hello (bin)world A(hex) works"`
+**Expected Output**: `"hello world 10 works"`
+**Rules Tested**: Orphaned modifiers are removed, valid conversions work
+**Note**: `(hex)` and `(bin)` at start are removed, `A(hex)` converts to `10`
+
 ## Comprehensive Test Case (Large Paragraph)
 
-### Test Case 13: Complete Integration Test
+### Test Case 16: Complete Integration Test
 **Input**: 
 ```
 it (cap) was the best of times, it was the worst of times (up) , it was the age of wisdom, it was the age of foolishness (cap, 6) , it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of darkness, it was the spring of hope, IT WAS THE (low, 3) winter of despair. There were A (hex) kings with large jaws and a queen with a plain face, on the throne of England ; there were a king with a large jaw and a queen with a fair face, on the throne of France. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever. It was the year of Our Lord one thousand seven hundred and seventy-five (cap, 10) . Spiritual revelations were conceded to England at that favoured period, as at this. Mrs. Southcott had recently attained her five-and-twentieth year, and Joanna Southcott had likewise attained hers ; and the Cock-lane ghost had been laid only a round dozen of years, after rapping out its messages, as the spirits of this very year last past (cap, 5) have rapped out theirs unto a admiring world. The message was simple : ' We are here ! We are watching ! ' and the people believed ...

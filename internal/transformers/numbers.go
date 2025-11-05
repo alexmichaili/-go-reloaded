@@ -11,33 +11,65 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 	result := []pipeline.Token{}
 
 	for i := 0; i < len(tokens); i++ {
-		// Look for pattern: number + space + (hex)/(bin)
-		if i >= 2 && 
-		   tokens[i].Type == pipeline.MODIFIER && 
-		   tokens[i-1].Type == pipeline.SPACE && 
-		   tokens[i-2].Type == pipeline.WORD {
-
+		// Check if this is a number conversion modifier
+		if tokens[i].Type == pipeline.MODIFIER {
 			modifier := tokens[i].Value
-			number := tokens[i-2].Value
+			
+			if modifier == "(hex)" || modifier == "(bin)" || modifier == "(oct)" {
+				// Try to find preceding number to convert
+				converted := false
+				
+				// Check pattern: number + space + modifier
+				if i >= 2 && tokens[i-1].Type == pipeline.SPACE && tokens[i-2].Type == pipeline.WORD {
+					number := tokens[i-2].Value
+					var convertedValue string
+					var err error
 
-			var converted string
-			var err error
+					if modifier == "(hex)" {
+						convertedValue, err = ConvertHexToDecimal(number)
+					} else if modifier == "(bin)" {
+						convertedValue, err = ConvertBinaryToDecimal(number)
+					} else if modifier == "(oct)" {
+						convertedValue, err = ConvertOctalToDecimal(number)
+					}
 
-			if modifier == "(hex)" {
-				converted, err = ConvertHexToDecimal(number)
-			} else if modifier == "(bin)" {
-				converted, err = ConvertBinaryToDecimal(number)
-			} else if modifier == "(oct)" {
-				converted, err = ConvertOctalToDecimal(number)
-			}
+					if err == nil && convertedValue != "" {
+						// Replace the number, remove the space and modifier
+						result[len(result)-2].Value = convertedValue
+						// Remove the space token
+						result = result[:len(result)-1]
+						converted = true
+					}
+				}
+				
+				// Check pattern: number + modifier (no space)
+				if !converted && i >= 1 && tokens[i-1].Type == pipeline.WORD {
+					number := tokens[i-1].Value
+					var convertedValue string
+					var err error
 
-			if err == nil && converted != "" {
-				// Replace the number, remove the space and modifier
-				result[len(result)-2].Value = converted
-				// Remove the space token (pop it)
-				result = result[:len(result)-1]
-				// Skip the modifier token
-				continue
+					if modifier == "(hex)" {
+						convertedValue, err = ConvertHexToDecimal(number)
+					} else if modifier == "(bin)" {
+						convertedValue, err = ConvertBinaryToDecimal(number)
+					} else if modifier == "(oct)" {
+						convertedValue, err = ConvertOctalToDecimal(number)
+					}
+
+					if err == nil && convertedValue != "" {
+						// Replace the number
+						result[len(result)-1].Value = convertedValue
+						converted = true
+					}
+				}
+				
+				if converted {
+					// Skip the modifier token
+					continue
+				} else {
+					// No conversion possible - remove modifier entirely
+					continue
+				}
 			}
 		}
 

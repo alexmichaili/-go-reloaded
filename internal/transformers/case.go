@@ -14,12 +14,8 @@ func ProcessCaseTransformations(tokens []pipeline.Token) []pipeline.Token {
 	result := []pipeline.Token{}
 
 	for i := 0; i < len(tokens); i++ {
-		// Look for pattern: word + space + (up)/(low)/(cap) [with optional count]
-		if i >= 2 && 
-		   tokens[i].Type == pipeline.MODIFIER && 
-		   tokens[i-1].Type == pipeline.SPACE && 
-		   tokens[i-2].Type == pipeline.WORD {
-
+		// Check if this is a case transformation modifier
+		if tokens[i].Type == pipeline.MODIFIER {
 			modifier := tokens[i].Value
 			operation, count, err := ParseTransformationCount(modifier)
 
@@ -28,27 +24,15 @@ func ProcessCaseTransformations(tokens []pipeline.Token) []pipeline.Token {
 				wordsTransformed := applyTransformation(result, operation, count)
 				
 				if wordsTransformed > 0 {
-					// Remove the space and modifier tokens
-					result = result[:len(result)-1] // Remove space
-					continue // Skip modifier
-				}
-			}
-		}
-
-		// Look for pattern: word + (up)/(low)/(cap) [with optional count] (no space)
-		if i >= 1 && 
-		   tokens[i].Type == pipeline.MODIFIER && 
-		   tokens[i-1].Type == pipeline.WORD {
-
-			modifier := tokens[i].Value
-			operation, count, err := ParseTransformationCount(modifier)
-
-			if err == nil && (operation == "up" || operation == "low" || operation == "cap") {
-				// Apply transformation going backwards from current position
-				wordsTransformed := applyTransformation(result, operation, count)
-				
-				if wordsTransformed > 0 {
+					// Check if we need to remove preceding space
+					if i >= 2 && tokens[i-1].Type == pipeline.SPACE && tokens[i-2].Type == pipeline.WORD {
+						// Remove the space token
+						result = result[:len(result)-1]
+					}
 					// Skip modifier token
+					continue
+				} else {
+					// No words transformed - remove modifier entirely
 					continue
 				}
 			}
