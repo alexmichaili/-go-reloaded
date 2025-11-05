@@ -1,0 +1,4 @@
+word(cap)
+word (cap)
+word(cap, 2)
+word (cap, 2)

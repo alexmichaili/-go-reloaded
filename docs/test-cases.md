@@ -34,11 +34,11 @@
 
 ## Advanced Test Cases (Tricky Scenarios)
 
-### Test Case 7: Punctuation Boundaries in Multi-word Transformations
-**Input**: `"it (cap) was the best of times, it was (up, 3) the worst of times"`
-**Expected Output**: `"It was the best of times, IT WAS the worst of times"`
-**Rules Tested**: Multi-word transformations go backwards and stop at punctuation boundaries
-**Note**: The `(up, 3)` goes backwards from its position, transforms "it was" (2 words), then hits the comma and stops
+### Test Case 7: Modifiers Attached to Words Without Spaces
+**Input**: `"after rapping out its messages(cap, 3), as the spirits"`
+**Expected Output**: `"after rapping Out Its Messages, as the spirits"`
+**Rules Tested**: Case transformations work when modifier is directly attached to word without space
+**Note**: The `(cap, 3)` attached to "messages" should capitalize the 3 preceding words: "out its messages"
 
 ### Test Case 8: Quote Handling with Multiple Words
 **Input**: `"As he said: ' I am the most well-known person in the world '"`

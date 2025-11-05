@@ -35,6 +35,25 @@ func ProcessCaseTransformations(tokens []pipeline.Token) []pipeline.Token {
 			}
 		}
 
+		// Look for pattern: word + (up)/(low)/(cap) [with optional count] (no space)
+		if i >= 1 && 
+		   tokens[i].Type == pipeline.MODIFIER && 
+		   tokens[i-1].Type == pipeline.WORD {
+
+			modifier := tokens[i].Value
+			operation, count, err := ParseTransformationCount(modifier)
+
+			if err == nil && (operation == "up" || operation == "low" || operation == "cap") {
+				// Apply transformation going backwards from current position
+				wordsTransformed := applyTransformation(result, operation, count)
+				
+				if wordsTransformed > 0 {
+					// Skip modifier token
+					continue
+				}
+			}
+		}
+
 		// Add token as-is if no transformation applied
 		result = append(result, tokens[i])
 	}
