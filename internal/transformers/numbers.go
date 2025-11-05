@@ -68,6 +68,10 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 					continue
 				} else {
 					// No conversion possible - remove modifier entirely
+					// Also remove preceding space if it exists
+					if len(result) > 0 && result[len(result)-1].Type == pipeline.SPACE {
+						result = result[:len(result)-1]
+					}
 					continue
 				}
 			}

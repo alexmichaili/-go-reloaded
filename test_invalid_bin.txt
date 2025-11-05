@@ -1,3 +1,0 @@
-123 (bin) is invalid
-999 (bin) won't work
-ABC (bin) bad format

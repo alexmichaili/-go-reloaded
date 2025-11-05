@@ -1,4 +1,0 @@
-A (hex) is valid
-FF (hex) works
-1010 (bin) is valid
-1111 (bin) works

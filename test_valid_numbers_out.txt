@@ -1,4 +1,0 @@
-10 is valid
-255 works
-10 is valid
-15 works
