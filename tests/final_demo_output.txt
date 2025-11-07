@@ -1,0 +1,29 @@
+Go-Reloaded Demo:
+
+â Number Conversions:
+- Hex: 10 = 10
+- Binary: 10 = 10
+- Octal: 12 (oct) = 10
+
+â Case Transformations:
+- Uppercase: make THIS = WORD
+- Lowercase: MAKE this = word
+- Capitalize: make This = Word
+- Multiple: MAKE THESE WORDS = WORDS
+
+â Article Corrections:
+- Fix: an elephant = an elephant
+- Fix: an apple = an apple
+- Keep: a university = a university
+
+â Punctuation & Quotes:
+- Spaces: word, word = word, word
+- Quotes: " hello world " = "hello world"
+
+â Invalid Parentheses (Preserved):
+- Text: (hello world) stays unchanged
+- Numbers: (12345) stays unchanged
+- Invalid: (fake) and (random) stay unchanged
+
+â Complex Example:
+Convert 10 to UPPERCASE with an elephant!

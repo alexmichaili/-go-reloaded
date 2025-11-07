@@ -1,0 +1,5 @@
+Number test: 10 should become 10
+Case test: WORD should become WORD
+Article test: an elephant should become an elephant
+Punctuation test: word, should become word,
+Invalid test: (random) should stay unchanged

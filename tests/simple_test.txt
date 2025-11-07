@@ -1,0 +1,5 @@
+Number test: A (hex) should become 10
+Case test: word (up) should become WORD  
+Article test: a elephant should become an elephant
+Punctuation test: word , should become word,
+Invalid test: (random) should stay unchanged

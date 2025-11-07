@@ -32,8 +32,8 @@ func Tokenize(text string) []Token {
 	var current strings.Builder
 	var currentType TokenType = -1
 
-	// Regex for transformation markers like (up), (hex), (cap, 2)
-	modifierRegex := regexp.MustCompile(`\([a-z]+(?:,\s*\d+)?\)`)
+	// Regex for transformation markers - only valid keywords
+	modifierRegex := regexp.MustCompile(`^\((?i:(up|low|cap))(?:\s*,\s*(\d+))?\)|^\((?i:(hex|bin))\)`)
 
 	i := 0
 	for i < len(text) {

@@ -47,15 +47,15 @@ func ProcessQuoteFormatting(tokens []pipeline.Token) []pipeline.Token {
 	return result
 }
 
-// FindQuotePairs finds matching pairs of single quotes
+// FindQuotePairs finds matching pairs of quotes (both single and double)
 func FindQuotePairs(tokens []pipeline.Token) []QuotePair {
 	var pairs []QuotePair
 	var openQuote int = -1
 
 	for i, token := range tokens {
 		if token.Type == pipeline.PUNCTUATION {
-			// Check if token contains a single quote
-			if token.Value == "'" {
+			// Check if token contains a quote (single or double)
+			if token.Value == "'" || token.Value == "\"" {
 				if openQuote == -1 {
 					// Found opening quote
 					openQuote = i
@@ -64,14 +64,14 @@ func FindQuotePairs(tokens []pipeline.Token) []QuotePair {
 					pairs = append(pairs, QuotePair{Start: openQuote, End: i})
 					openQuote = -1
 				}
-			} else if len(token.Value) > 1 && token.Value[len(token.Value)-1] == '\'' {
-				// Quote at end of punctuation (like "!'")
+			} else if len(token.Value) > 1 && (token.Value[len(token.Value)-1] == '\'' || token.Value[len(token.Value)-1] == '"') {
+				// Quote at end of punctuation (like "!'" or "!\"")
 				if openQuote != -1 {
 					pairs = append(pairs, QuotePair{Start: openQuote, End: i})
 					openQuote = -1
 				}
-			} else if len(token.Value) > 1 && token.Value[0] == '\'' {
-				// Quote at start of punctuation (like "'!")
+			} else if len(token.Value) > 1 && (token.Value[0] == '\'' || token.Value[0] == '"') {
+				// Quote at start of punctuation (like "'!" or "\"!")
 				if openQuote == -1 {
 					openQuote = i
 				}
@@ -92,11 +92,12 @@ func FormatQuoteContent(tokens []pipeline.Token, start, end int) []pipeline.Toke
 	
 	// Handle opening quote (might be part of punctuation)
 	startToken := tokens[start]
-	if startToken.Value == "'" {
+	if startToken.Value == "'" || startToken.Value == "\"" {
 		result = append(result, startToken)
-	} else if len(startToken.Value) > 1 && startToken.Value[0] == '\'' {
+	} else if len(startToken.Value) > 1 && (startToken.Value[0] == '\'' || startToken.Value[0] == '"') {
 		// Quote at start of punctuation, add just the quote
-		result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: "'"})
+		quoteChar := string(startToken.Value[0])
+		result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: quoteChar})
 	}
 
 	// Collect content between quotes, trimming leading/trailing spaces
@@ -133,13 +134,14 @@ func FormatQuoteContent(tokens []pipeline.Token, start, end int) []pipeline.Toke
 
 	// Handle closing quote (might be part of punctuation)
 	endToken := tokens[end]
-	if endToken.Value == "'" {
+	if endToken.Value == "'" || endToken.Value == "\"" {
 		result = append(result, endToken)
-	} else if len(endToken.Value) > 1 && endToken.Value[len(endToken.Value)-1] == '\'' {
+	} else if len(endToken.Value) > 1 && (endToken.Value[len(endToken.Value)-1] == '\'' || endToken.Value[len(endToken.Value)-1] == '"') {
 		// Quote at end of punctuation, add punctuation without quote then quote
+		quoteChar := string(endToken.Value[len(endToken.Value)-1])
 		punctOnly := endToken.Value[:len(endToken.Value)-1]
 		result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: punctOnly})
-		result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: "'"})
+		result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: quoteChar})
 	}
 
 	return result

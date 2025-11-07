@@ -15,7 +15,7 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 		if tokens[i].Type == pipeline.MODIFIER {
 			modifier := tokens[i].Value
 			
-			if modifier == "(hex)" || modifier == "(bin)" || modifier == "(oct)" {
+			if modifier == "(hex)" || modifier == "(bin)" {
 				// Try to find preceding number to convert
 				converted := false
 				
@@ -29,8 +29,6 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 						convertedValue, err = ConvertHexToDecimal(number)
 					} else if modifier == "(bin)" {
 						convertedValue, err = ConvertBinaryToDecimal(number)
-					} else if modifier == "(oct)" {
-						convertedValue, err = ConvertOctalToDecimal(number)
 					}
 
 					if err == nil && convertedValue != "" {
@@ -52,8 +50,6 @@ func ProcessNumberConversions(tokens []pipeline.Token) []pipeline.Token {
 						convertedValue, err = ConvertHexToDecimal(number)
 					} else if modifier == "(bin)" {
 						convertedValue, err = ConvertBinaryToDecimal(number)
-					} else if modifier == "(oct)" {
-						convertedValue, err = ConvertOctalToDecimal(number)
 					}
 
 					if err == nil && convertedValue != "" {
@@ -116,21 +112,6 @@ func ConvertBinaryToDecimal(bin string) (string, error) {
 	decimal, err := strconv.ParseInt(bin, 2, 64)
 	if err != nil {
 		return "", fmt.Errorf("invalid binary number: %s", bin)
-	}
-
-	return strconv.FormatInt(decimal, 10), nil
-}
-
-// ConvertOctalToDecimal converts octal string to decimal string
-func ConvertOctalToDecimal(oct string) (string, error) {
-	if oct == "" {
-		return "", fmt.Errorf("empty octal string")
-	}
-
-	// Parse octal to int64
-	decimal, err := strconv.ParseInt(oct, 8, 64)
-	if err != nil {
-		return "", fmt.Errorf("invalid octal number: %s", oct)
 	}
 
 	return strconv.FormatInt(decimal, 10), nil

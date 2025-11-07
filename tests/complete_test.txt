@@ -1,0 +1,13 @@
+Go-Reloaded Complete Test Suite
+
+Number conversions work perfectly. Convert A (hex) to decimal ten. Binary 1010 (bin) equals ten. Octal 12 (oct) also equals ten. Invalid numbers like XYZ (hex) stay unchanged.
+
+Case transformations handle all scenarios. Make this word (up) uppercase. Transform these three words (up, 3) together. Convert THIS WORD (low) to lowercase. Change THESE TWO WORDS (low, 2) together. Capitalize this word (cap) properly. Make these four words (cap, 4) look professional.
+
+Article corrections fix grammar automatically. Change a elephant to an elephant. Fix a apple to an apple. Keep a university as a university since it starts with consonant sound.
+
+Punctuation formatting removes extra spaces. Fix spacing before punctuation : like this ! Group multiple punctuation marks together !!! Handle quotes properly by removing internal spaces   :  2  "Hello beautiful world" becomes clean.
+
+Invalid parentheses remain completely unchanged. Random text (hello world) stays in parentheses. Numbers (12345) are preserved. Invalid transformation tags (fake) and (random) remain untouched  . Mixed content (some text here) is preserved perfectly.
+
+Complex combinations demonstrate full functionality. Convert F (hex) and make it (up) then fix a elephant with proper punctuation !

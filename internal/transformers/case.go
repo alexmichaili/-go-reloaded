@@ -19,13 +19,14 @@ func ProcessCaseTransformations(tokens []pipeline.Token) []pipeline.Token {
 			modifier := tokens[i].Value
 			operation, count, err := ParseTransformationCount(modifier)
 
+			// Only process if it's a valid case transformation keyword
 			if err == nil && (operation == "up" || operation == "low" || operation == "cap") {
 				// Apply transformation going backwards from current position
 				wordsTransformed := applyTransformation(result, operation, count)
 				
 				if wordsTransformed > 0 {
 					// Check if we need to remove preceding space
-					if i >= 2 && tokens[i-1].Type == pipeline.SPACE && tokens[i-2].Type == pipeline.WORD {
+					if len(result) > 0 && result[len(result)-1].Type == pipeline.SPACE {
 						// Remove the space token
 						result = result[:len(result)-1]
 					}
@@ -35,6 +36,10 @@ func ProcessCaseTransformations(tokens []pipeline.Token) []pipeline.Token {
 					// No words transformed - remove modifier entirely
 					continue
 				}
+			} else {
+				// Invalid case modifier - treat as regular punctuation
+				result = append(result, pipeline.Token{Type: pipeline.PUNCTUATION, Value: modifier})
+				continue
 			}
 		}
 
@@ -57,16 +62,6 @@ func applyTransformation(tokens []pipeline.Token, operation string, count int) i
 				continue
 			}
 			
-			// Check if we hit punctuation boundary (stop transformation)
-			// Only stop at sentence-ending punctuation (. ! ?) and commas
-			if wordsTransformed > 0 && i > 0 && tokens[i-1].Type == pipeline.PUNCTUATION {
-				punctChar := tokens[i-1].Value
-				if punctChar == "." || punctChar == "!" || punctChar == "?" || punctChar == "," {
-					break
-				}
-				// Don't stop at hyphens, apostrophes, etc.
-			}
-			
 			switch operation {
 			case "up":
 				tokens[i].Value = ApplyUppercase(tokens[i].Value)
@@ -76,9 +71,6 @@ func applyTransformation(tokens []pipeline.Token, operation string, count int) i
 				tokens[i].Value = ApplyCapitalize(tokens[i].Value)
 			}
 			wordsTransformed++
-		} else if tokens[i].Type == pipeline.PUNCTUATION {
-			// Skip punctuation, don't stop transformation
-			continue
 		}
 	}
 	
