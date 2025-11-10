@@ -81,7 +81,9 @@ The pipeline will consist of these stages:
 ```
 go-reloaded/
 ├── README.md
+├── USAGE.md
 ├── LICENSE
+├── AGENTS.md
 ├── go.mod
 ├── main.go
 ├── docs/
@@ -109,8 +111,7 @@ go-reloaded/
 │   │   ├── punctuation_test.go
 │   │   ├── quotes.go
 │   │   ├── quotes_test.go
-│   │   ├── spaces.go
-│   │   └── spaces_test.go
+│   │   └── spaces.go
 │   └── utils/
 │       ├── fileio.go
 │       └── fileio_test.go
@@ -119,11 +120,11 @@ go-reloaded/
 │   ├── TASK-001-project-setup.md
 │   ├── TASK-002-file-io-operations.md
 │   ├── TASK-003-text-tokenization.md
-│   ├── TASK-004-number-conversions.md
-│   ├── TASK-005-case-transformations.md
-│   ├── TASK-006-punctuation-formatting.md
-│   ├── TASK-007-quote-handling.md
-│   ├── TASK-008-article-correction.md
+│   ├── TASK-004-article-correction.md
+│   ├── TASK-005-number-conversions.md
+│   ├── TASK-006-case-transformations.md
+│   ├── TASK-007-punctuation-formatting.md
+│   ├── TASK-008-quote-handling.md
 │   ├── TASK-009-pipeline-integration.md
 │   └── TASK-010-end-to-end-testing.md
 ├── testdata/
@@ -131,6 +132,7 @@ go-reloaded/
 │   ├── sample2.txt
 │   └── comprehensive_test.txt
 └── tests/
-    ├── input.txt
-    └── output.txt
+    ├── complete_test.txt
+    ├── final_demo.txt
+    └── simple_test.txt
 ```

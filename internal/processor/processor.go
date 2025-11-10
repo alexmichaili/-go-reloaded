@@ -25,7 +25,7 @@ func NewPipeline() *Pipeline {
 			transformers.ProcessPunctuationFormatting,
 			// Stage 5: Quote handling
 			transformers.ProcessQuoteFormatting,
-			// Stage 6: Final space normalization
+			// Stage 6: Space normalization
 			transformers.ProcessSpaceNormalization,
 		},
 	}

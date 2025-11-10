@@ -48,7 +48,6 @@ He said ' I am great ' with pride
 - **(cap)** - Capitalize first letter
 - **(hex)** - Convert hexadecimal to decimal
 - **(bin)** - Convert binary to decimal
-- **(oct)** - Convert octal to decimal
 - **a/an** - Automatic article correction
 - **Punctuation** - Fix spacing around punctuation
 - **Quotes** - Remove internal spaces in quotes

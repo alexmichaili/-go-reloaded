@@ -321,12 +321,12 @@ internal/
 #### New Pipeline Architecture (Final):
 ```
 1. Tokenization           (split text into tokens)
-2. Number Conversions     (hex, bin, oct → decimal)
+2. Number Conversions     (hex, bin → decimal)
 3. Case Transformations   (up, low, cap - skip numbers)
 4. Article Correction     (a → an with case matching)
 5. Punctuation Formatting (spacing and grouping)
 6. Quote Handling         (quote placement)
-7. Space Normalization    (final cleanup)
+7. Space Normalization    (separate stage)
 8. Output Generation      (rejoin tokens)
 ```
 

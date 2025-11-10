@@ -56,5 +56,5 @@ The final pipeline stages are:
 4. Article correction (a/an) - moved after case changes
 5. Punctuation formatting
 6. Quote handling (both single and double quotes)
-7. Space normalization - final cleanup
+7. Space normalization (separate stage)
 8. Output generation
