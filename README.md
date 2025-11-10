@@ -21,6 +21,10 @@ go run main.go testdata/sample1.txt result.txt
 ### Usage
 See [USAGE.md](USAGE.md) for detailed instructions and examples.
 
+### Important Notes
+- **Number Handling**: Standalone numbers (like "10", "25") are treated as numbers, not words, and are skipped during case transformations. Only actual words are counted for transformations like `(up, 3)` or `(cap, 2)`.
+- **Example**: In "There were 10 cats (up, 3)", the transformation affects "There", "were", "cats" (skipping "10")
+
 ---
 
 ## Architecture Analysis: Pipeline vs FSM
